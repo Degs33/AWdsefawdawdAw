@@ -1,5 +1,6 @@
 package com.dawnward.client;
 
+import com.dawnward.WardConfig;
 import com.dawnward.WardEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -51,45 +52,92 @@ public class WardRenderer extends EntityRenderer<WardEntity> {
         if (mode == WardEntity.Mode.PLACED) pose.translate(0, Mth.sin(age * 0.08F) * 0.08F, 0);
 
         VertexConsumer out = buffers.getBuffer(RenderType.lightning());
-        if (mode == WardEntity.Mode.BUBBLE) {
-            // Three tilted, counter-turning sets of rings read as a sphere.
-            for (int i = 0; i < 6; i++) {
-                pose.pushPose();
-                pose.mulPose(Axis.YP.rotationDegrees(i * 30 + age * 0.8F));
-                ring(out, pose.last().pose(), r, 0.03F, 48, 0, i % 2 == 0 ? AMBER : TEAL, 70);
-                pose.popPose();
-            }
-        } else {
+        int count = WardConfig.MOTES.get();
+        boolean bubble = mode == WardEntity.Mode.BUBBLE;
+        if (!bubble) {
             float facing = owner != null && mode == WardEntity.Mode.HELD ? owner.getViewYRot(partial) : ward.getYRot();
             float tilt = owner != null && mode == WardEntity.Mode.HELD ? owner.getViewXRot(partial) : ward.getXRot();
             pose.mulPose(Axis.YP.rotationDegrees(-facing));
             pose.mulPose(Axis.XP.rotationDegrees(tilt));
             if (mode == WardEntity.Mode.THROWN) pose.mulPose(Axis.ZP.rotationDegrees(age * 35));
-            // Held wards stay faint so first-person view remains clear.
-            int alpha = mode == WardEntity.Mode.HELD ? 80 : 130;
-            Matrix4f m = pose.last().pose();
+        }
+        Matrix4f m = pose.last().pose();
+        int alpha = mode == WardEntity.Mode.HELD ? 110 : 180;
+        float size = Math.max(0.018F, r * 0.022F);
 
-            ring(out, m, r, r * 0.06F, 6, age * 0.01F, AMBER, alpha + 60);
-            ring(out, m, r * 0.88F, r * 0.015F, 6, -age * 0.02F, PALE, alpha);
-            ring(out, m, r * 0.55F, r * 0.03F, 3, age * 0.04F, TEAL, alpha + 40);
-            ring(out, m, r * 0.55F, r * 0.03F, 3, -age * 0.04F, TEAL, alpha + 40);
-            ring(out, m, r * 0.2F, r * 0.2F, 6, 0, PALE, alpha / 2);
-            ring(out, m, r * 0.99F, r * 0.99F, 6, age * 0.01F, AMBER, alpha / 6);
-            // Motes of light orbiting the rim
-            for (int i = 0; i < 24; i++) {
-                float a = age * 0.06F + i * Mth.TWO_PI / 24;
-                float d = r * (1.04F + 0.04F * Mth.sin(age * 0.2F + i));
-                pose.pushPose();
-                pose.translate(Mth.cos(a) * d, Mth.sin(a) * d, 0);
-                ring(out, pose.last().pose(), r * 0.025F, r * 0.025F, 4, a, PALE, alpha + 50);
-                pose.popPose();
+        for (int i = 0; i < count; i++) {
+            float u = (i + 0.5F) / count;
+            float seed = fract(i * 0.6180339F);
+            // Each mote flies in from a scattered point with its own delay.
+            float t = Mth.clamp((age - seed * 8) / 10.0F, 0, 1);
+            t = t * t * (3 - 2 * t);
+            float x, y, z = 0;
+            int[] color = AMBER;
+            if (bubble) {
+                float h = 1 - 2 * u;
+                float ringRadius = Mth.sqrt(1 - h * h);
+                float a = i * 2.39996F + age * 0.03F;
+                x = Mth.cos(a) * ringRadius * r;
+                y = h * r;
+                z = Mth.sin(a) * ringRadius * r;
+                if (i % 3 == 0) color = TEAL;
+            } else {
+                int part = i % 10;
+                float along = fract(u * 7.31F + age * (part % 2 == 0 ? 0.004F : -0.004F));
+                if (part < 4) {            // hexagon rim
+                    float[] q = polygon(along, 6, age * 0.01F);
+                    x = q[0] * r; y = q[1] * r;
+                } else if (part < 7) {     // two counter-turning triangles
+                    float[] q = polygon(along, 3, (part == 4 ? -1 : 1) * age * 0.04F);
+                    x = q[0] * r * 0.62F; y = q[1] * r * 0.62F;
+                    color = TEAL;
+                } else {                   // energy spiralling out of the core
+                    float d = fract(seed + age * 0.012F);
+                    float a = i * 2.39996F + d * 3 + age * 0.02F;
+                    x = Mth.cos(a) * d * r * 0.85F; y = Mth.sin(a) * d * r * 0.85F;
+                    color = PALE;
+                }
             }
-            if (since < 12) {
-                float t = since / 12;
-                ring(out, m, r * t, r * 0.08F * (1 - t), 36, 0, PALE, (int) (220 * (1 - t)));
-            }
+            float scatter = (1 - t) * r * 1.8F;
+            x += Mth.sin(i * 12.9F) * scatter;
+            y += Mth.sin(i * 78.2F) * scatter;
+            z += Mth.sin(i * 37.7F) * scatter;
+            float twinkle = 0.75F + 0.25F * Mth.sin(age * 0.3F + i);
+            mote(out, m, x, y, z, size * twinkle, color, (int) (alpha * t));
+        }
+        if (!bubble && since < 12) {
+            float t = since / 12;
+            ring(out, m, r * t, r * 0.08F * (1 - t), 36, 0, PALE, (int) (220 * (1 - t)));
         }
         pose.popPose();
+    }
+
+    private static float fract(float f) {
+        return f - Mth.floor(f);
+    }
+
+    private static float[] polygon(float along, int sides, float turn) {
+        float s = along * sides;
+        int side = (int) s;
+        float f = s - side;
+        float a = turn + side * Mth.TWO_PI / sides;
+        float b = turn + (side + 1) * Mth.TWO_PI / sides;
+        return new float[] {Mth.lerp(f, Mth.cos(a), Mth.cos(b)), Mth.lerp(f, Mth.sin(a), Mth.sin(b))};
+    }
+
+    /** A small diamond of light, drawn on two planes so it shows from any side. */
+    private static void mote(VertexConsumer out, Matrix4f m, float x, float y, float z,
+                             float s, int[] c, int alpha) {
+        float[][] flat = {{x - s, y, z}, {x, y - s, z}, {x + s, y, z}, {x, y + s, z}};
+        float[][] side = {{x, y, z - s}, {x, y - s, z}, {x, y, z + s}, {x, y + s, z}};
+        for (float[][] q : new float[][][] {flat, side}) {
+            for (int k = 0; k < 4; k++) point(out, m, q[k], c, alpha);
+            for (int k = 3; k >= 0; k--) point(out, m, q[k], c, alpha);
+        }
+    }
+
+    private static void point(VertexConsumer out, Matrix4f m, float[] p, int[] c, int alpha) {
+        out.vertex(m, p[0], p[1], p[2]).color(c[0], c[1], c[2], alpha).endVertex();
     }
 
     /** A flat polygonal band in the XY plane, visible from both sides. */

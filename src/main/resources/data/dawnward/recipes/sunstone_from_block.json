@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "dawnward:sunstone_block"
+  }
+ ],
+ "result": {
+  "item": "dawnward:sunstone",
+  "count": 9
+ }
+}

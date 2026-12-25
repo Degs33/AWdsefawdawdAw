@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " # ",
+  "#L#",
+  " # "
+ ],
+ "key": {
+  "#": {
+   "item": "dawnward:verdite"
+  },
+  "L": {
+   "item": "minecraft:glowstone"
+  }
+ },
+ "result": {
+  "item": "dawnward:verdite_lamp",
+  "count": 1
+ }
+}

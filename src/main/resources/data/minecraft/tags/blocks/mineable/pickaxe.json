@@ -1,0 +1,29 @@
+{
+ "values": [
+  "dawnward:verdite_ore",
+  "dawnward:deepslate_verdite_ore",
+  "dawnward:verdite_block",
+  "dawnward:verdite_bricks",
+  "dawnward:verdite_lamp",
+  "dawnward:sunstone_ore",
+  "dawnward:deepslate_sunstone_ore",
+  "dawnward:sunstone_block",
+  "dawnward:sunstone_bricks",
+  "dawnward:sunstone_lamp",
+  "dawnward:moonsilver_ore",
+  "dawnward:deepslate_moonsilver_ore",
+  "dawnward:moonsilver_block",
+  "dawnward:moonsilver_bricks",
+  "dawnward:moonsilver_lamp",
+  "dawnward:emberite_ore",
+  "dawnward:deepslate_emberite_ore",
+  "dawnward:emberite_block",
+  "dawnward:emberite_bricks",
+  "dawnward:emberite_lamp",
+  "dawnward:voidglass_ore",
+  "dawnward:deepslate_voidglass_ore",
+  "dawnward:voidglass_block",
+  "dawnward:voidglass_bricks",
+  "dawnward:voidglass_lamp"
+ ]
+}

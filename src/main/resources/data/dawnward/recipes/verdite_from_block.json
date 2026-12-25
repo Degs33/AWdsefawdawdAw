@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "dawnward:verdite_block"
+  }
+ ],
+ "result": {
+  "item": "dawnward:verdite",
+  "count": 9
+ }
+}

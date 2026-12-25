@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SSS",
+  "S#S",
+  "SSS"
+ ],
+ "key": {
+  "#": {
+   "item": "dawnward:voidglass"
+  },
+  "S": {
+   "item": "minecraft:stone_bricks"
+  }
+ },
+ "result": {
+  "item": "dawnward:voidglass_bricks",
+  "count": 8
+ }
+}

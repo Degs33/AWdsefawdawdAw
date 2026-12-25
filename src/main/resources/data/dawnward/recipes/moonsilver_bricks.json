@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SSS",
+  "S#S",
+  "SSS"
+ ],
+ "key": {
+  "#": {
+   "item": "dawnward:moonsilver"
+  },
+  "S": {
+   "item": "minecraft:stone_bricks"
+  }
+ },
+ "result": {
+  "item": "dawnward:moonsilver_bricks",
+  "count": 8
+ }
+}

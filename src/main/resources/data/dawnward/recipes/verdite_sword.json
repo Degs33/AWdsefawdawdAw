@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "#",
+  "#",
+  "|"
+ ],
+ "key": {
+  "#": {
+   "item": "dawnward:verdite"
+  },
+  "|": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "dawnward:verdite_sword",
+  "count": 1
+ }
+}

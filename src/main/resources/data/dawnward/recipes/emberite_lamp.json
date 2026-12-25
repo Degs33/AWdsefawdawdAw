@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " # ",
+  "#L#",
+  " # "
+ ],
+ "key": {
+  "#": {
+   "item": "dawnward:emberite"
+  },
+  "L": {
+   "item": "minecraft:glowstone"
+  }
+ },
+ "result": {
+  "item": "dawnward:emberite_lamp",
+  "count": 1
+ }
+}

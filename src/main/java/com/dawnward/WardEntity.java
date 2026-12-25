@@ -213,6 +213,13 @@ public class WardEntity extends Entity {
             Vec3 next = position().add(lerpTarget.subtract(position()).scale(1.0 / lerpSteps--));
             setPos(next);
         }
+        if (mode() == Mode.THROWN || (mode() == Mode.PLACED && tickCount % 4 == 0)) {
+            for (int i = 0; i < 3; i++) {
+                level().addParticle(Dawnward.MOTE.get(),
+                        getRandomX(radius() * 2), getY() + (random.nextDouble() - 0.5) * radius(),
+                        getRandomZ(radius() * 2), 0, 0.01, 0);
+            }
+        }
         previousRadius = shownRadius;
         shownRadius = Mth.lerp(0.3F, shownRadius, radius());
         int hits = entityData.get(HITS);

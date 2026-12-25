@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "# #",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "dawnward:moonsilver"
+  }
+ },
+ "result": {
+  "item": "dawnward:moonsilver_chestplate",
+  "count": 1
+ }
+}

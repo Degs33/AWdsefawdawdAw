@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "#",
+  "|",
+  "|"
+ ],
+ "key": {
+  "#": {
+   "item": "dawnward:voidglass"
+  },
+  "|": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "dawnward:voidglass_shovel",
+  "count": 1
+ }
+}

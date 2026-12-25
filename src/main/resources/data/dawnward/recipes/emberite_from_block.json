@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "dawnward:emberite_block"
+  }
+ ],
+ "result": {
+  "item": "dawnward:emberite",
+  "count": 9
+ }
+}

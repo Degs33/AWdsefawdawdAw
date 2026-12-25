@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "###",
+  "# #",
+  "# #"
+ ],
+ "key": {
+  "#": {
+   "item": "dawnward:voidglass"
+  }
+ },
+ "result": {
+  "item": "dawnward:voidglass_leggings",
+  "count": 1
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "dawnward:block/deepslate_emberite_ore"
+ }
+}

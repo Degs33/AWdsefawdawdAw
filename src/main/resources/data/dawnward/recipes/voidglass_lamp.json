@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " # ",
+  "#L#",
+  " # "
+ ],
+ "key": {
+  "#": {
+   "item": "dawnward:voidglass"
+  },
+  "L": {
+   "item": "minecraft:glowstone"
+  }
+ },
+ "result": {
+  "item": "dawnward:voidglass_lamp",
+  "count": 1
+ }
+}
