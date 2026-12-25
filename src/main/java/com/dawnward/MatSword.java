@@ -21,7 +21,6 @@ public class MatSword extends SwordItem {
         ItemStack stack = player.getItemInHand(hand);
         if (player instanceof ServerPlayer p) {
             GearServer.swordPower(p, mat);
-            p.getCooldowns().addCooldown(this, 60);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }

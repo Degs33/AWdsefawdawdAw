@@ -24,8 +24,7 @@ public class RelicItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (player instanceof ServerPlayer server) {
-            int cooldown = Powers.use(relic, server, stack);
-            if (cooldown > 0) server.getCooldowns().addCooldown(this, cooldown);
+            Powers.use(relic, server, stack);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }

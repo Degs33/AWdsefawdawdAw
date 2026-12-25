@@ -60,6 +60,17 @@ public final class RelicEvents {
         }
     }
 
+    /** Nobody can hang items on a decoy, where they would be lost when it pops. */
+    @SubscribeEvent
+    public static void decoy(net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteractSpecific event) {
+        if (event.getTarget().getTags().contains("dawnward_decoy")) event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void logout(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        FortuneMenu.payOwed(event.getEntity().getUUID());
+    }
+
     @SubscribeEvent
     public static void fall(LivingFallEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || event.getDistance() <= 3) return;
@@ -79,14 +90,12 @@ public final class RelicEvents {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         ItemStack knot = carried(player, Relic.HOMECOMING_KNOT);
         CompoundTag tag = knot.getTag();
-        if (tag == null || !tag.getString("dim").equals(player.level().dimension().location().toString())
-                || player.getCooldowns().isOnCooldown(knot.getItem())) return;
+        if (tag == null || !tag.getString("dim").equals(player.level().dimension().location().toString())) return;
         event.setCanceled(true);
         player.setHealth(6);
         player.clearFire();
         player.fallDistance = 0;
         player.teleportTo(tag.getDouble("x"), tag.getDouble("y"), tag.getDouble("z"));
-        player.getCooldowns().addCooldown(knot.getItem(), 6000);
         Fx.sound(player, SoundEvents.TOTEM_USE, 1.3F);
         Fx.say(player, "The knot pulled you home");
     }

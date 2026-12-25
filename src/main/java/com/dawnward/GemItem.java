@@ -24,8 +24,8 @@ public class GemItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (player instanceof ServerPlayer caster && GemCasting.cast(caster, power)) {
-            caster.getCooldowns().addCooldown(this, power.cooldown);
+        if (player instanceof ServerPlayer caster) {
+            GemCasting.cast(caster, power);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }

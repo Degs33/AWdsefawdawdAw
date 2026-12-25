@@ -30,8 +30,8 @@ public class GadgetItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (held()) {
             player.startUsingItem(hand);
-        } else if (player instanceof ServerPlayer p && GadgetServer.fire(p, gadget)) {
-            p.getCooldowns().addCooldown(this, gadget.cooldown);
+        } else if (player instanceof ServerPlayer p) {
+            GadgetServer.fire(p, gadget);
         }
         return InteractionResultHolder.consume(stack);
     }
@@ -52,7 +52,6 @@ public class GadgetItem extends Item {
     public void releaseUsing(ItemStack stack, Level level, LivingEntity user, int remaining) {
         if (gadget == Gadget.RAIL_LANCE && user instanceof ServerPlayer p && 72000 - remaining >= 20) {
             GadgetServer.rail(p);
-            p.getCooldowns().addCooldown(this, gadget.cooldown);
         }
     }
 

@@ -38,6 +38,10 @@ public final class TempBlocks {
         return true;
     }
 
+    static boolean isTemporary(Level level, BlockPos pos) {
+        return PLACED.containsKey(GlobalPos.of(level.dimension(), pos.immutable()));
+    }
+
     @SubscribeEvent
     public static void broken(BlockEvent.BreakEvent event) {
         if (event.getLevel() instanceof Level level

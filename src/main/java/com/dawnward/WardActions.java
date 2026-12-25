@@ -65,8 +65,7 @@ public final class WardActions {
                 List<WardEntity> flying = find(player, WardEntity.Mode.THROWN);
                 if (!flying.isEmpty()) {
                     flying.forEach(WardEntity::recall);
-                } else if (now >= player.getPersistentData().getLong(NEXT_THROW)) {
-                    player.getPersistentData().putLong(NEXT_THROW, now + WardConfig.THROW_COOLDOWN.get());
+                } else {
                     player.stopUsingItem();
                     find(player, WardEntity.Mode.HELD).forEach(WardEntity::discard);
                     spawn(player, WardEntity.Mode.THROWN).setDeltaMovement(
@@ -100,11 +99,8 @@ public final class WardActions {
                 List<WardEntity> bubbles = find(player, WardEntity.Mode.BUBBLE);
                 if (!bubbles.isEmpty()) {
                     bubbles.forEach(WardEntity::discard);
-                } else if (now >= player.getPersistentData().getLong(NEXT_BUBBLE)) {
-                    player.getPersistentData().putLong(NEXT_BUBBLE, now + WardConfig.BUBBLE_COOLDOWN.get());
-                    spawn(player, WardEntity.Mode.BUBBLE);
                 } else {
-                    say(player, "message.dawnward.cooldown");
+                    spawn(player, WardEntity.Mode.BUBBLE);
                 }
             }
             case MOVE -> {
