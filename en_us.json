@@ -1,0 +1,19 @@
+{
+  "item.dawnward.dawn_ward": "Dawn Ward",
+  "entity.dawnward.ward": "Ward",
+  "itemGroup.dawnward": "Dawnward",
+  "key.categories.dawnward": "Dawnward",
+  "key.dawnward.throw": "Throw / Recall Ward",
+  "key.dawnward.place": "Place Ward",
+  "key.dawnward.grow": "Grow Ward",
+  "key.dawnward.shrink": "Shrink Ward",
+  "key.dawnward.bubble": "Ward Bubble",
+  "key.dawnward.move": "Move / Rotate Placed Ward",
+  "key.dawnward.dismiss": "Dismiss Placed Ward",
+  "message.dawnward.size": "Ward size: %s",
+  "message.dawnward.limit": "You cannot place any more wards",
+  "message.dawnward.cooldown": "The bubble is still recharging",
+  "item.dawnward.aurora_sails": "Aurora Sails",
+  "key.dawnward.fly": "Deploy / Dismiss Sails",
+  "key.dawnward.descend": "Sail Descend"
+}
